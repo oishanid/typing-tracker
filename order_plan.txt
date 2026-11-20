@@ -1,0 +1,21 @@
+Order Plan of Typing Tests
+B = baseline, H = hard (english 5k), P = punctuation, Q = quote
+I rotate the english tests every day so the same one isn't always
+first. Code always comes last (Python, then Java). Each code task
+gets used twice, a week apart, and both languages use the same task
+that day.
+
+Day 1   Nov 20  BHPQ  T1
+Day 2   Nov 21  HPQB  T2
+Day 3   Nov 22  PQBH  T3
+Day 4   Nov 23  QBHP  T4
+Day 5   Nov 24  BHPQ  T5
+Day 6   Nov 25  HPQB  T6
+Day 7   Nov 27  PQBH  T7
+Day 8   Nov 29  QBHP  T1
+Day 9   Nov 30  BHPQ  T2
+Day 10  Dec 1   HPQB  T3
+Day 11  Dec 2   PQBH  T4
+Day 12  Dec 3   QBHP  T5
+Day 13  Dec 4   BHPQ  T6
+Day 14  Dec 5   HPQB  T7

@@ -1,0 +1,31 @@
+Prediction before collecting any data!
+
+Question: How do text type and programming language change my typing
+speed (WPM) and accuracy?
+
+1. Speed ranking: baseline > 5k words > quotes > punctuation.
+   5k words are still uninterrupted words, quotes are normal
+   sentences, so they should feel fine, and punctuation has
+   a bunch of symbols so I expect it to be the slowest.
+
+2. Accuracy:
+   Again, I expect punctuation to be my worst, or again at least
+   my slowest, since I'll have to pause to find symbols. 5k words
+   might be a little shaky too because the words are longer, but
+   I'm good at typing words with familiar patterns.
+
+3. Python vs Java:
+   I expect Python to be faster by maybe around 5-10 WPM, consistently.
+   It doesn't have curly braces or semicolons at the end of lines,and
+   I've been coding in Python longer, so the syntax is more familiar.
+
+4. Code vs English:
+   I expect my code WPM to be a lot lower than any of my English
+   WPMs. Code has symbols and numbers, and I have to think more
+   about what comes next.
+
+5. Practice effect:
+   I expect only a small change over 14 days (maybe about 5 WPM).
+   My typing is already fast from years of practice, so there isn't
+   much room to improve. But for Python and Java, it might increase
+   more since I'm not used to trying to type code super fast.
