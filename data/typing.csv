@@ -1,1 +1,2 @@
 date,dayNumber,order,baseWPM,baseAcc,hardWPM,hardAcc,punctWPM,punctAcc,quoteWPM,quoteAcc,codeTask,pythonWPM,pythonAcc,javaWPM,javaAcc,notes
+2026-11-20,1,BHPQ,153,98,138,98,133,99,146,99,binary_search,65,95,82,97,Java felt surprisingly faster than python
