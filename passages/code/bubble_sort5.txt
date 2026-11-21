@@ -1,0 +1,28 @@
+Python:
+
+def bubble_sort(seq):
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(seq) - 1):
+            if seq[i] > seq[i + 1]:
+                seq[i], seq[i + 1] = seq[i + 1], seq[i]
+                changed = True
+    return seq
+
+Java:
+
+public static void bubbleSort(int[] arr) {
+    boolean changed = true;
+    while (changed) {
+        changed = false;
+        for (int i = 0; i < arr.length - 1; i++) {
+            if (arr[i] > arr[i + 1]) {
+                int temp = arr[i];
+                arr[i] = arr[i + 1];
+                arr[i + 1] = temp;
+                changed = true;
+            }
+        }
+    }
+}
