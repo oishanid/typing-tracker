@@ -10,10 +10,10 @@ public class EnglishSession extends TypingSession {
     private String condition;
 
     /**
-     * Creates an English session.
+     * Creates an English typing session.
      * 
      * @param date the day of the test
-     * @param dayNumber which day of the study this is
+     * @param dayNumber which day of the 14 this is
      * @param condition baseline, hard, punct, or quote
      * @param wpm words per minute
      * @param accuracy accuracy as a percent
@@ -33,7 +33,18 @@ public class EnglishSession extends TypingSession {
         return condition;
     }
 
-    // TODO: Set condition
+    /**
+     * Sets the condition after checking it's one of the 4 options.
+     * 
+     * @param condition baseline, hard, punct, or quote
+     * @throws BadDataException if the condition isn't recognized
+     */
+    public void setCondition(String condition) throws BadDataException {
+        switch (condition) {
+            case "baseline", "hard", "punct", "quote" -> this.condition = condition;
+            default -> throw new BadDataException("Unknown English condition: " + condition);
+        }
+    }
 
     /**
      * Returns the condition as the group name.
