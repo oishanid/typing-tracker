@@ -5,6 +5,7 @@ import java.time.LocalDate;
  * private and every setter validates its input.
  * 
  * @author Oishani Dey
+ * @version 11/21/26
  */
 public abstract class TypingSession {
     private LocalDate date;

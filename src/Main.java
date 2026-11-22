@@ -4,7 +4,7 @@ import java.time.LocalDate;
  * Entry point of the typing tracker
  * 
  * @author Oishani Dey
- * @version
+ * @version 11/19/26
  */
 public class Main {
 

@@ -5,6 +5,7 @@ import java.time.LocalDate;
  * everything in TypingSession.
  * 
  * @author Oishani Dey
+ * @version 11/21/26
  */
 public class EnglishSession extends TypingSession {
     private String condition;
