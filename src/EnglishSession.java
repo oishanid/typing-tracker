@@ -21,7 +21,7 @@ public class EnglishSession extends TypingSession {
      */
     public EnglishSession(LocalDate date, int dayNumber, String condition, double wpm, double accuracy) throws BadDataException {
         super(date, dayNumber, wpm, accuracy);
-        //setCondition(condition);
+        setCondition(condition);
     }
 
     /**
@@ -29,9 +29,7 @@ public class EnglishSession extends TypingSession {
      * 
      * @return the condition name
      */
-    public String getCondition() {
-        return condition;
-    }
+    public String getCondition() { return condition; }
 
     /**
      * Sets the condition after checking it's one of the 4 options.
@@ -52,9 +50,7 @@ public class EnglishSession extends TypingSession {
      * @return the condition name
      */
     @Override
-    public String getCategory() {
-        return condition;
-    }
+    public String getCategory() { return condition; }
 
     /**
      * Builds a short description of this English session.

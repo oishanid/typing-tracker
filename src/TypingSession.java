@@ -18,14 +18,14 @@ public abstract class TypingSession {
      * @param date the day of the test
      * @param dayNumber which day of the 14 this is
      * @param wpm words per minute
-     * @param accuracy accuracy (percent)
+     * @param accuracy accuracy as a percent
      * @throws BadDataException if any value is out of range
      */
     public TypingSession(LocalDate date, int dayNumber, double wpm, double accuracy) throws BadDataException {
-        //setDate(date);
-        //setDayNumber(dayNumber);
-        //setWPM(wpm);
-        //setAccuracy(accuracy);
+        setDate(date);
+        setDayNumber(dayNumber);
+        setWPM(wpm);
+        setAccuracy(accuracy);
     }
 
     /**
@@ -33,36 +33,28 @@ public abstract class TypingSession {
      * 
      * @return the date
      */
-    public LocalDate getDate() {
-        return date;
-    }
+    public LocalDate getDate() { return date; }
 
     /**
      * Gets the day number of the test.
      * 
      * @return the day number
      */
-    public int getDayNumber() {
-        return dayNumber;
-    }
+    public int getDayNumber() { return dayNumber; }
 
     /**
      * Gets the typing speed.
      * 
      * @return words per minute
      */
-    public double getWPM() {
-        return wpm;
-    }
+    public double getWPM() { return wpm; }
 
     /**
      * Gets the typing accuracy.
      * 
      * @return accuracy as a percent
      */
-    public double getAccuracy() {
-        return accuracy;
-    }
+    public double getAccuracy() { return accuracy; }
 
     /**
      * Sets the date after checking it exists.
