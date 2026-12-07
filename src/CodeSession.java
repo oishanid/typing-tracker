@@ -75,14 +75,4 @@ public class CodeSession extends TypingSession {
      */
     @Override 
     public String getCategory() { return language; }
-
-    /**
-     * Builds a short description of this code session.
-     * 
-     * @return a one line summary
-     */
-    @Override 
-    public String describe() {
-        return language + " " + task + ": " + getWPM() + " WPM, " + getAccuracy() + "%";
-    }
 }

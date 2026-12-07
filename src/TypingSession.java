@@ -115,11 +115,4 @@ public abstract class TypingSession {
      * @return the category name
      */
     public abstract String getCategory();
-
-    /**
-     * Makes a short description of this typing session.
-     * 
-     * @return a one line summary
-     */
-    public abstract String describe();
 }

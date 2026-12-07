@@ -52,14 +52,4 @@ public class EnglishSession extends TypingSession {
      */
     @Override
     public String getCategory() { return condition; }
-
-    /**
-     * Builds a short description of this English session.
-     * 
-     * @return a one line summary
-     */
-    @Override 
-    public String describe() {
-        return "English (" + condition.toUpperCase() + "): " + getWPM() + " WPM, " + getAccuracy() + "%";
-    }
 }
