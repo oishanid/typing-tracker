@@ -8,6 +8,7 @@ import java.time.LocalDate;
  * @version 11/21/26
  */
 public abstract class TypingSession {
+    // ENCAPSULATION: keeps the data private and change it through setters that validate it
     private LocalDate date;
     private int dayNumber;
     private double wpm;
@@ -100,7 +101,7 @@ public abstract class TypingSession {
      * Sets the accuracy after checking it's a valid percent.
      * 
      * @param accuracy percent from 0 to 100
-     * @throws BadDatException if the accuracy is outside the range
+     * @throws BadDataException if the accuracy is outside the range
      */
     public void setAccuracy(double accuracy) throws BadDataException {
         if (accuracy < 0 || accuracy > 100) {
@@ -114,5 +115,6 @@ public abstract class TypingSession {
      * 
      * @return the category name
      */
+    // ABSTRACTION: each kind of typing session gives its own category name
     public abstract String getCategory();
 }

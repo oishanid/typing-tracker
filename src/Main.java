@@ -1,25 +1,33 @@
-import java.time.LocalDate;
+import java.io.IOException;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 
 /**
- * Entry point of the typing tracker
+ * Starts the student typing tracker.
  * 
  * @author Oishani Dey
  * @version 11/19/26
  */
 public class Main {
-
     /**
-     * Starts the program.
-     * 
-     * @param args command-line arguments (CSV filename)
+     * Loads the CSV file and opens the tracker window.
+     *
+     * @param args CSV file path that defaults to data/typing.csv
      */
     public static void main(String[] args) {
-        try {
-            TypingSession s = new EnglishSession(LocalDate.of(2026, 12, 6), 1, "baseline", 153, 98);
-            System.out.println(s.describe());
-            new CodeSession(LocalDate.of(2026, 12, 6), 1, "Java", "binary_search", -5, 97);
-        } catch (BadDataException e) {
-            System.out.println("Caught: " + e.getMessage());
+        String filePath = "data/typing.csv";
+        if (args.length > 0) {
+            filePath = args[0];
         }
+        DataStore dataStore = new DataStore(filePath);
+        try {
+            dataStore.load();
+        } catch (IOException | BadDataException e) {
+            // ooh lambdas
+            SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(
+                    null, e.getMessage(), "Couldn't load typing data", JOptionPane.ERROR_MESSAGE));
+            return;
+        }
+        SwingUtilities.invokeLater(() -> new TrackerGUI(dataStore).show());
     }
 }

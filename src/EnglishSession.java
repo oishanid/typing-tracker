@@ -10,6 +10,7 @@ import java.time.LocalDate;
 public class EnglishSession extends TypingSession {
     private String condition;
 
+    // INHERITANCE: reuse TypingSession's date, day, WPM, and accuracy fields and checks.
     /**
      * Creates an English typing session.
      * 
