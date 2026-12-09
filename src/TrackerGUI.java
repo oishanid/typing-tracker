@@ -314,7 +314,6 @@ public class TrackerGUI {
                 summary.append(String.format("%.2f%n", entry.getValue()));
             }
         }
-        summary.append("\nA correlation describes a pattern, not proof that one thing caused another.");
         analysisSummary.setText(summary.toString());
         analysisSummary.setCaretPosition(0);
     }
