@@ -379,7 +379,7 @@ public class TrackerGUI {
                     drawLanguageComparison(g);
                 }
                 case PRACTICE -> {
-                    g.drawString("First and second code-task attempts", 20, 28);
+                    g.drawString("First and second code task attempts", 20, 28);
                     drawPracticeComparison(g);
                 }
             }
@@ -399,12 +399,16 @@ public class TrackerGUI {
             }
 
             boolean hasResults = false;
+            double minimum = Double.POSITIVE_INFINITY;
             double maximum = 0;
             for (Map.Entry<String, TreeMap<Integer, Double>> entry : results.entrySet()) {
                 if (!entry.getValue().isEmpty()) {
                     hasResults = true;
                 }
                 for (double wpm : entry.getValue().values()) {
+                    if (wpm < minimum) {
+                        minimum = wpm;
+                    }
                     if (wpm > maximum) {
                         maximum = wpm;
                     }
@@ -415,12 +419,16 @@ public class TrackerGUI {
                 return;
             }
 
+            minimum = Math.floor(minimum / 20) * 20;
             maximum = roundUp(maximum);
+            if (maximum <= minimum) {
+                maximum = minimum + 20;
+            }
             int left = 60;
             int right = getWidth() - 25;
             int top = 88;
             int bottom = getHeight() - 65;
-            drawWpmAxis(g, left, right, top, bottom, maximum);
+            drawWpmAxis(g, left, right, top, bottom, minimum, maximum);
 
             List<String> conditions = new ArrayList<>(results.keySet());
             drawLegend(g, conditions, 52);
@@ -433,10 +441,11 @@ public class TrackerGUI {
                     int day = entry.getKey();
                     double wpm = entry.getValue();
                     int x = left + (int) ((day - 1) * (right - left) / 13.0);
-                    int y = bottom - (int) (wpm * (bottom - top) / maximum);
+                    int y = bottom - (int) ((wpm - minimum) * (bottom - top) / (maximum - minimum));
                     if (previousDay != null) {
                         int previousX = left + (int) ((previousDay - 1) * (right - left) / 13.0);
-                        int previousY = bottom - (int) (previousWpm * (bottom - top) / maximum);
+                        int previousY = bottom - (int) ((previousWpm - minimum)
+                                * (bottom - top) / (maximum - minimum));
                         g.drawLine(previousX, previousY, x, y);
                     }
                     g.fillOval(x - 4, y - 4, 8, 8);
@@ -445,7 +454,6 @@ public class TrackerGUI {
                 }
             }
             drawDayLabels(g, left, right, bottom);
-            drawCaption(g, "Each line is one English condition; the vertical axis is WPM.");
         }
 
         private void drawLanguageComparison(Graphics2D g) {
@@ -472,7 +480,7 @@ public class TrackerGUI {
                 }
             }
             drawGroupedBars(g, averages, series, "No code results to compare yet.",
-                    "For each task, Python and Java bars show the average WPM across its recorded days.");
+                    "For each task, there's Python and Java bars for the average WPM across its days.");
         }
 
         private void drawPracticeComparison(Graphics2D g) {
@@ -514,7 +522,7 @@ public class TrackerGUI {
                 }
             }
             drawGroupedBars(g, attempts, series, "No repeated code tasks to compare yet.",
-                    "For each task, compare its first and second recorded day in each language.");
+                    "First vs. second try for each code task in each language.");
         }
 
         private Map<String, List<CodeSession>> getCodeResultsByTask() {
@@ -612,9 +620,14 @@ public class TrackerGUI {
         }
 
         private void drawWpmAxis(Graphics2D g, int left, int right, int top, int bottom, double maximum) {
+            drawWpmAxis(g, left, right, top, bottom, 0, maximum);
+        }
+
+        private void drawWpmAxis(Graphics2D g, int left, int right, int top, int bottom,
+                                 double minimum, double maximum) {
             for (int i = 0; i <= 4; i++) {
                 int y = bottom - i * (bottom - top) / 4;
-                double label = maximum * i / 4;
+                double label = minimum + (maximum - minimum) * i / 4;
                 g.setColor(LAVENDER);
                 g.drawLine(left, y, right, y);
                 g.setColor(PLUM);

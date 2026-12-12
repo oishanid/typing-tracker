@@ -51,7 +51,7 @@ public class DataStore {
     }
 
     /**
-     * Loads saved rows. Missing test results are allowed so a day can be completed later.
+     * Loads saved rows.
      *
      * @throws IOException if the file cannot be created or read
      * @throws BadDataException if the header or a saved row is invalid
@@ -147,7 +147,7 @@ public class DataStore {
             cleanNotes = notes.trim();
         }
         if (cleanNotes.contains(",")) {
-            throw new BadDataException("Notes cannot contain commas.");
+            throw new BadDataException("Notes can't have commas.");
         }
 
         String[] oldRow = dailyRows.get(date);

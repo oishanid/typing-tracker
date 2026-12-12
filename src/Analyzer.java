@@ -8,8 +8,8 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 /**
- * Finds the averages, best and worst days, and a few relationships in the
- * typing results. It works with the sessions loaded from the data file.
+ * Finds the averages, best and worst days, and some relationships in the
+ * typing results. It analyzes the sessions loaded from the data file.
  *
  * @author Oishani Dey
  * @version 12/5/26
@@ -18,8 +18,8 @@ public class Analyzer {
     private final List<TypingSession> sessions;
 
     /**
-     * Keeps its own copy of the results so later list changes do not affect
-     * these summaries.
+     * Keeps its own copy of the results so later list
+     * changes don't affect these summaries.
      *
      * @param sessions the typing results to analyze
      */
@@ -33,6 +33,7 @@ public class Analyzer {
      * @return the average WPM, or NaN if there are no results
      */
     public double getAverageWPM() {
+        // using useful stream methods
         return sessions.stream().mapToDouble(TypingSession::getWPM).average().orElse(Double.NaN);
     }
 
@@ -43,6 +44,7 @@ public class Analyzer {
      * @return the average WPM, or NaN if that category has no results
      */
     public double getAverageWPM(String category) {
+        // more quick stream methods
         return sessions.stream()
                 .filter(session -> category != null && session.getCategory().equalsIgnoreCase(category))
                 .mapToDouble(TypingSession::getWPM)
@@ -51,7 +53,7 @@ public class Analyzer {
     }
 
     /**
-     * Finds the average accuracy for one typing category.
+     * Finds the average accuracy for one given typing category.
      *
      * @param category the category to look at
      * @return the average accuracy, or NaN if that category has no results
@@ -91,7 +93,7 @@ public class Analyzer {
     /**
      * Finds the day with the highest average WPM across its English tests.
      *
-     * @return the date and average WPM, or {@code "No data"} if there are no English results
+     * @return the date and average WPM, or "No data" if there are no English results
      */
     public String getBestDay() {
         return formatDay(getEnglishDailyAverages().entrySet().stream()
@@ -101,7 +103,7 @@ public class Analyzer {
     /**
      * Finds the day with the lowest average WPM across its English tests.
      *
-     * @return the date and average WPM, or {@code "No data"} if there are no English results
+     * @return the date and average WPM, or "No data" if there are no English results
      */
     public String getWorstDay() {
         return formatDay(getEnglishDailyAverages().entrySet().stream()
@@ -111,8 +113,8 @@ public class Analyzer {
     /**
      * Checks how a few pairs of results move together, using only matching days.
      *
-     * @return a map of comparison names to Pearson coefficients; a value is
-     *         NaN when there is not enough usable data
+     * @return a map of comparison names to Pearson coefficients; values are
+     *         NaN when there's not enough usable data
      */
     public Map<String, Double> getCorrelations() {
         Map<String, Double> results = new LinkedHashMap<>();
@@ -162,7 +164,6 @@ public class Analyzer {
     }
 
     private Map<LocalDate, Double> getEnglishDailyAverages() {
-        // Use English results so missing code tests do not skew the daily comparison.
         return sessions.stream()
                 .filter(session -> !session.getCategory().equalsIgnoreCase("Python")
                         && !session.getCategory().equalsIgnoreCase("Java"))

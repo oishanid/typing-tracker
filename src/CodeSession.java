@@ -11,7 +11,7 @@ public class CodeSession extends TypingSession {
     private String language;
     private String task;
 
-    // INHERITANCE: reuse TypingSession's date, day, WPM, and accuracy fields and checks.
+    // INHERITANCE: reuses TypingSession's date, day, WPM, and accuracy fields and exception checks.
     /**
      * Creates a code session.
      * 
